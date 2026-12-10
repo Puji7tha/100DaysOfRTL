@@ -1,0 +1,17 @@
+name: Day 4 decoder
+on:
+  push:
+    paths:
+      - 'Day04_Decoder/**'
+      - '.github/workflows/day04-decoder.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - run: bash Day04_Decoder/run.sh
