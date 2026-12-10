@@ -58,7 +58,19 @@ intrinsic clock frequency. Routing and power are outside this experiment.
 
 ## Results
 
-Verification pending. No mapped area or delay measurements are available yet.
+[Verified run](https://github.com/Puji7tha/100DaysOfRTL/actions/runs/48637812113) using Icarus and Yosys 0.33 (2584903a060).
+
+| Implementation | Samples passed | Generic cells | Longest path (gates) |
+|---|---:|---:|---:|
+| Constant shift | 258/258 | 13 | 2 |
+| Parallel comparison | 258/258 | 13 | 2 |
+
+Both netlists contain eight ANDNOT, two ORNOT, one NAND, one NOT and one OR.
+Neither retains a multiplexer cell. The constant one makes the shift a decode
+operation, and spelling out the comparisons bought no reduction in count or
+depth here. The shift is the shorter implementation to maintain.
+
+The optional Nangate45 scripts have not been run. Mapped area and delay remain unmeasured.
 
 ## Interview practice
 
