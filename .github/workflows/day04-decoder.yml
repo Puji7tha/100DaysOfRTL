@@ -1,5 +1,9 @@
 name: Day 4 decoder
 on:
+  pull_request:
+    paths:
+      - 'Day04_Decoder/**'
+      - '.github/workflows/day04-decoder.yml'
   push:
     paths:
       - 'Day04_Decoder/**'
