@@ -4,6 +4,8 @@ A register file can use three address bits to choose one of eight write destinat
 This block generates the select lines. The surrounding circuit supplies write enable.
 For every stable binary address, exactly one active-high output must be asserted.
 
+For example, address 101 selects destination 5, so only sel[5] goes high. The output is 00100000 in binary, or 20 in hexadecimal.
+
 | addr | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
 |---|---|---|---|---|---|---|---|---|
 | sel (hex) | 01 | 02 | 04 | 08 | 10 | 20 | 40 | 80 |
