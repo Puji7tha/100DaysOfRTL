@@ -14,6 +14,7 @@ nanoseconds — and what stops it running faster.
 | 01 | [8-bit ALU](Day01_ALU/) | 1193 | 877 µm² | 110 MHz | `/` is 43% of combinational area and sets the critical path for all 16 operations |
 | 02–03 | [Gray converters](Day02_03_Gray/) | 63–321 | — | — | bin2gray is depth 1 at any width; gray2bin trades 5× area for 10× depth |
 | 04 | [3-to-8 decoder](Day04_Decoder/) | 13 generic each | 10.374 µm² each | — | Worst-path delay was 0.34 ns for the shift and 0.36 ns for parallel comparisons |
+| 05 | [8-to-3 one-hot encoder](Day05_Encoder/) | 50 / 26 generic | 27.930 / 20.216 µm² | — | Grouping reduced delay from 1.033 to 0.742 ns and met the 1 ns budget |
 
 *Area and Fmax measured on Nangate45 (slow corner) via Yosys `abc -liberty` and OpenSTA.*
 
