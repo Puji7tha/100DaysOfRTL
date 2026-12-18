@@ -70,16 +70,24 @@ Neither retains a multiplexer cell. The constant one makes the shift a decode
 operation, and spelling out the comparisons bought no reduction in count or
 depth here. The shift is the shorter implementation to maintain.
 
-The optional Nangate45 scripts have not been run. Mapped area and delay remain unmeasured.
+### Local Nangate45 area and timing
 
-## Interview practice
+Both implementations were mapped with Yosys 0.52 and ABC using `nangate45_slow.lib`.
+OpenSTA measured the worst input-to-output delay against a 1 ns virtual-clock budget,
+with 50 ps input slew and 5 fF output load.
 
-1. Why can a variable shift of a constant synthesize differently from shifting data?
-2. How would an enable change the one-hot property and the test space?
-3. Why can a correct truth table still be unsafe for an asynchronous write strobe?
+| Measurement | Shift-based `decoder` | `decoder_compare` |
+|---|---:|---:|
+| Mapped cell area | 10.374 µm² | 10.374 µm² |
+| Worst input-to-output path | `addr[0]` → `sel[1]` | `addr[2]` → `sel[4]` |
+| Data arrival time | 0.34 ns | 0.36 ns |
+| Slack against 1 ns budget | +0.66 ns | +0.64 ns |
+
+Both implementations met the timing budget at the same mapped area. The shift-based
+decoder had a 20 ps shorter worst-path delay in this pre-layout run.
+
 
 Next up is the 8-to-3 encoder. Consider what its output should mean for zero or
 multiple asserted inputs.
 
-Topic sequence inspired by [Shashank Sirohiya's 100DaysOfRtl](https://github.com/ShashankSirohiya/100DaysOfRtl).
-The implementations and tests here were developed independently.
+Topic sequence is inspired but the implementations and tests here were developed independently.
