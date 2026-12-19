@@ -16,6 +16,7 @@ nanoseconds — and what stops it running faster.
 | 04 | [3-to-8 decoder](Day04_Decoder/) | 13 generic each | 10.374 µm² each | — | Worst-path delay was 0.34 ns for the shift and 0.36 ns for parallel comparisons |
 | 05 | [8-to-3 one-hot encoder](Day05_Encoder/) | 50 / 26 generic | 27.930 / 20.216 µm² | — | Grouping reduced delay from 1.033 to 0.742 ns and met the 1 ns budget |
 | 06 | [4-bit parity encoder](Day06_Parity_Encoder/) | 4 generic | 6.384 µm² | — | Both paths crossed two gates, but odd parity took 78 ps longer than even parity (0.503 vs 0.425 ns) |
+| 07 | [8-to-3 priority encoder](Day07_Priority_Encoder/) | 20 generic | 12.768 µm² | — | A two-cell path to `valid` set the 0.751 ns delay, with OR4_X1 contributing 71% |
 
 *Area and Fmax measured on Nangate45 (slow corner) via Yosys `abc -liberty` and OpenSTA.*
 
